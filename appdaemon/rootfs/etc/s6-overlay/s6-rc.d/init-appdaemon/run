@@ -28,13 +28,13 @@ if [[ "$hass_plugin_exists" == "true" ]]; then
 
     if [[ "$token_exists" == "false" && "$ha_key_exists" == "false" ]]; then
         bashio::log.info "Updating existing AppDaemon configuration to add authentication token..."
-        
+
         # Add the token to the HASS plugin configuration with proper YAML tag
         yq e '.appdaemon.plugins.HASS.token = "SUPERVISOR_TOKEN" | .appdaemon.plugins.HASS.token tag="!env_var"' -i /config/appdaemon.yaml \
             || bashio::log.warning "Failed to update AppDaemon configuration with token"
     fi
 fi
-    
+
 current_url=$(yq e '.http.url' /config/appdaemon.yaml)
 if [[ "$current_url" != "http://0.0.0.0:5050" ]]; then
     bashio::log.info "Ensure AppDaemon HTTP URL is set to http://0.0.0.0:5050..."
