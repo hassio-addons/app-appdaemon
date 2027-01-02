@@ -15,11 +15,11 @@ declare log_level
 declare -i waited=0
 declare core_state
 while [[ ${waited} -lt 300 ]]; do
-    core_state=$(\
+    core_state=$(
         curl -s -m 10 \
             -H "Authorization: Bearer ${SUPERVISOR_TOKEN}" \
             "http://supervisor/core/api/config" \
-        | jq -r '(.state // empty) | ascii_downcase' 2>/dev/null \
+            | jq -r '(.state // empty) | ascii_downcase' 2> /dev/null
     ) || core_state=""
 
     if [[ "${core_state}" = "running" ]]; then
@@ -46,10 +46,10 @@ bashio::log.info "Starting AppDaemon..."
 log_level="INFO"
 if bashio::config.has_value 'log_level'; then
     case "$(bashio::string.lower "$(bashio::config 'log_level')")" in
-        all|trace|debug)
+        all | trace | debug)
             log_level="DEBUG"
             ;;
-        info|notice)
+        info | notice)
             log_level="INFO"
             ;;
         warning)
@@ -58,7 +58,7 @@ if bashio::config.has_value 'log_level'; then
         error)
             log_level="ERROR"
             ;;
-        fatal|off)
+        fatal | off)
             log_level="FATAL"
             ;;
     esac
