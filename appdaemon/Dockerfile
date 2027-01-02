@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.7.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.7.1
 # hadolint ignore=DL3006
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 # hadolint ignore=DL3006
